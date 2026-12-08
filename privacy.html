@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informativa privacy</title>
+<meta name="claude:search" content="Pagina di informativa privacy per il modulo contatti di un sito di ristrutturazioni. Testo semplice su sfondo bianco, da completare con i dati del titolare.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .legal { max-width: 760px; margin: 0 auto; display: grid; gap: 18px; }
+  .legal h2 { font-size: 24px; margin-top: 12px; }
+  .note { background: var(--panel); border-left: 4px solid var(--ochre); padding: 14px 18px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html"><span class="mark" aria-hidden="true"></span><span data-ditta="nome">Nome Ditta</span></a>
+  <nav class="menu"><a class="btn small" href="index.html">Torna al sito</a></nav>
+</header>
+<main class="band">
+  <article class="legal">
+    <h1>Informativa privacy</h1>
+    <p class="note">Bozza di partenza: va completata e verificata con il vostro commercialista o un consulente privacy prima di pubblicare il sito.</p>
+
+    <h2>Titolare del trattamento</h2>
+    <p><span data-ditta="nome">Nome Ditta</span>, P.IVA <span data-ditta="piva">00000000000</span>, indirizzo da completare, email <span data-ditta="email">info@esempio.it</span>.</p>
+
+    <h2>Quali dati raccogliamo</h2>
+    <p>Nome, telefono, email e descrizione del lavoro che ci inviate tramite il modulo contatti o scrivendoci direttamente.</p>
+
+    <h2>Perché li usiamo</h2>
+    <p>Solo per rispondere alla vostra richiesta, fissare un sopralluogo e preparare un preventivo. Non li usiamo per pubblicità e non li cediamo a terzi.</p>
+
+    <h2>Per quanto tempo</h2>
+    <p>Per il tempo necessario a gestire la richiesta e, se diventate clienti, per il periodo previsto dagli obblighi fiscali.</p>
+
+    <h2>I vostri diritti</h2>
+    <p>Potete chiedere in qualsiasi momento di vedere, correggere o cancellare i vostri dati scrivendo all'indirizzo email indicato sopra. Potete anche presentare reclamo al Garante per la protezione dei dati personali.</p>
+  </article>
+</main>
+<footer class="foot band"><p>© <span data-ditta="nome">Nome Ditta</span></p></footer>
+<script src="dati-ditta.js"></script>
+<script>
+{
+  document.querySelectorAll("[data-ditta]").forEach(el => { if (DITTA[el.dataset.ditta]) el.textContent = DITTA[el.dataset.ditta]; });
+}
+</script>
+</body>
+</html>

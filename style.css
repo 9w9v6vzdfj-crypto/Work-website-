@@ -1,0 +1,159 @@
+/* VOICE   occasione: sito di una bottega artigiana, caldo e ordinato
+   IDEA    il campionario del pittore: ventaglio colori e tavolette di finiture
+   PICTURE una parete con una passata di rullo rosso pompeiano e il ventaglio colori
+   COLOUR  intonaco bianco caldo, rosso pompeiano dominante, ocra come accento
+   TYPE    Archivo largo e pesante per i titoli + Inter per il testo
+   LAYOUT  apertura: testo e parete affiancati su computer, impilati su telefono */
+
+/* ---------- COLORI (cambiali qui per tutto il sito) ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #171412);
+  --ink: light-dark(#1d1a17, #f2ede6);
+  --muted: light-dark(#5c544c, #bfb5a9);
+  --panel: light-dark(#f4efe8, #221d1a);
+  --line: light-dark(#e2d9cd, #3a322c);
+  --red: #a8392b;           /* rosso pompeiano: colore principale */
+  --red-2: #8a2c21;
+  --ochre: #e0a32e;         /* ocra: accento */
+  --plaster: light-dark(#efe8de, #3a332d);
+  --plaster-2: light-dark(#e2d8ca, #2b2521);
+  --wood: light-dark(#b98a5e, #6e5038);
+  --ink-fixed: #2a2420;
+  --on-red: #ffffff;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+/* ---------- BASE ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: Archivo, Inter, sans-serif; font-stretch: 112%; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.4vw, 64px); }
+h2 { font-size: clamp(30px, 3.6vw, 44px); }
+h3 { font-size: 20px; }
+p { margin: 0; }
+.band { padding-block: clamp(40px, 6vw, 88px); padding-inline: max(5vw, 16px); }
+.band > * { max-width: 1240px; margin-inline: auto; }
+
+/* ---------- BOTTONI ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 2px solid var(--red); background: var(--red); color: var(--on-red); font: 600 16px/1 Inter, sans-serif; text-decoration: none; cursor: pointer; transition: background .15s; }
+.btn:hover { background: var(--red-2); border-color: var(--red-2); }
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--bg); }
+.btn.small { min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+/* ---------- MENU ---------- */
+.top { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 12px max(5vw, 16px); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 10px; font: 800 20px/1 Archivo, sans-serif; font-stretch: 112%; text-decoration: none; }
+.mark { width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, var(--red) 0 55%, var(--ochre) 55% 100%); }
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.menu a:not(.btn) { text-decoration: none; font-weight: 500; padding: 10px 0; }
+.menu a:not(.btn):hover { color: var(--red); }
+
+/* ---------- APERTURA ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: center; max-width: none; }
+.hero > * { margin: 0; }
+.hero-text { display: grid; gap: 22px; justify-self: end; max-width: 560px; }
+.lead { font-size: 18px; color: var(--muted); max-width: 34em; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.zone { font-size: 15px; color: var(--muted); }
+.zone span { color: var(--ink); font-weight: 600; }
+.hero-pic svg { width: 100%; height: auto; display: block; max-width: 680px; }
+.stroke { animation: paint 1.4s ease-out both; transform-origin: 60px 0; }
+.roller { animation: roll 1.4s ease-out both; }
+@keyframes paint { from { transform: scaleX(.05); } to { transform: none; } }
+@keyframes roll { from { transform: translateX(-250px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stroke, .roller { animation: none; } html { scroll-behavior: auto; } }
+
+/* ---------- STRISCIA ---------- */
+.strip { background: var(--red); color: var(--on-red); padding-block: 22px; }
+.strip ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 28px; font-size: 15px; }
+.strip strong { display: block; font-size: 17px; }
+
+/* ---------- INTESTAZIONI SEZIONI ---------- */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px 48px; align-items: end; margin-bottom: 40px; }
+.head p { color: var(--muted); max-width: 40em; }
+
+/* ---------- SERVIZI ---------- */
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.service { background: var(--bg); padding: 28px; display: grid; gap: 10px; align-content: start; }
+.service svg { width: 40px; height: 40px; color: var(--red); }
+.service p { color: var(--muted); }
+
+/* ---------- FINITURE DECORATIVE ---------- */
+.deco { background: var(--panel); }
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.swatch { background: var(--bg); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); display: grid; }
+.tex { height: 170px; }
+.swatch div.txt { padding: 18px 20px 22px; display: grid; gap: 6px; }
+.swatch p { color: var(--muted); font-size: 15px; }
+/* le "texture" sono disegnate solo con CSS: andranno sostituite da foto vere */
+.t-veneziano { background: radial-gradient(ellipse at 30% 20%, #ffffff55, transparent 40%), radial-gradient(ellipse at 75% 70%, #00000030, transparent 45%), linear-gradient(115deg, #6c8f93, #9dbab9 35%, #5e8185 60%, #a5c2c0); }
+.t-spatolato { background: repeating-linear-gradient(160deg, #ffffff22 0 14px, transparent 14px 30px), repeating-linear-gradient(20deg, #00000014 0 10px, transparent 10px 26px), linear-gradient(#c9a77d, #b48e63); }
+.t-cemento { background: radial-gradient(circle at 20% 30%, #00000018 0 2px, transparent 3px) 0 0 / 23px 19px, radial-gradient(circle at 60% 70%, #ffffff30 0 2px, transparent 3px) 0 0 / 31px 27px, linear-gradient(135deg, #a7a39c, #8d8982); }
+.t-velatura { background: radial-gradient(ellipse at 20% 40%, #f0c87a, transparent 55%), radial-gradient(ellipse at 80% 60%, #d98a4e, transparent 55%), linear-gradient(#e8b66a, #c97a45); }
+.t-carta { background: radial-gradient(circle at 50% 50%, #e0a32e 0 6px, transparent 7px) 0 0 / 36px 36px, radial-gradient(circle at 50% 50%, #ffffff66 0 3px, transparent 4px) 18px 18px / 36px 36px, linear-gradient(#2f4858, #2f4858); }
+.t-stencil { background: repeating-linear-gradient(45deg, transparent 0 18px, #a8392b33 18px 20px), repeating-linear-gradient(-45deg, transparent 0 18px, #a8392b33 18px 20px), #efe3d0; }
+
+/* ---------- METODO ---------- */
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; gap: 10px; align-content: start; border-top: 4px solid var(--red); padding-top: 18px; }
+.steps li::before { content: counter(s); font: 800 44px/1 Archivo, sans-serif; font-stretch: 112%; color: var(--ochre); }
+.steps p { color: var(--muted); }
+
+/* ---------- GALLERIA ---------- */
+.gallery-band { background: var(--panel); }
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 32%); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+.gallery figure { margin: 0; scroll-snap-align: start; background: var(--bg); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery figcaption { padding: 12px 16px; font-size: 15px; color: var(--muted); }
+.empty { aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--muted); background: repeating-linear-gradient(135deg, var(--panel) 0 12px, var(--bg) 12px 24px); font-size: 15px; }
+
+/* ---------- CONTATTI ---------- */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); max-width: none; }
+.contact > * { margin: 0; }
+.contact-info { display: grid; gap: 18px; align-content: start; justify-self: end; max-width: 480px; width: 100%; }
+.contact-info p { color: var(--muted); }
+dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 20px; margin: 8px 0 0; }
+dt { color: var(--muted); }
+dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.form { display: grid; gap: 16px; max-width: 640px; padding: clamp(20px, 3vw, 32px); background: var(--panel); border-radius: 16px; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.form label { display: grid; gap: 6px; font-weight: 500; font-size: 15px; }
+input, select, textarea { font: 16px/1.4 Inter, sans-serif; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-height: 48px; width: 100%; }
+textarea { resize: vertical; }
+.form label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.check input { width: 22px; height: 22px; min-height: 0; margin: 2px 0 0; flex: none; accent-color: var(--red); }
+.form .btn { justify-self: start; }
+.form-msg { font-size: 15px; min-height: 1.4em; }
+.form-msg.err { color: var(--red); font-weight: 600; }
+
+/* ---------- PIÈ DI PAGINA ---------- */
+.foot { background: var(--ink-fixed); color: #efe8de; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-block: 36px; font-size: 15px; max-width: none; }
+.foot > * { margin: 0; }
+.foot-legal { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+
+/* ---------- SCHERMI MEDI (tablet, finestra stretta) ---------- */
+@media (max-width: 900px) {
+  .services, .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .contact-info { justify-self: start; }
+}
+
+/* ---------- TELEFONO ---------- */
+@media (max-width: 600px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-text { justify-self: start; }
+  .menu a:not(.btn) { display: none; }
+  .services, .swatches, .steps, .row2 { grid-template-columns: minmax(0, 1fr); }
+  .gallery { grid-auto-columns: 82%; }
+  .tex { height: 130px; }
+}
